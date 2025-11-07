@@ -33,6 +33,15 @@ GROUP BY biome_id
 )
 );
 
+--Question 6
+WITH biome_summary AS (
+SELECT b.biome_id, b.biome_name,
+(SELECT AVG(f1.spawns) FROM fortress1 f1 WHERE f1.biome_id = b.biome_id) AS f1_avg,
+(SELECT AVG(f2.spawns) FROM fortress2 f2 WHERE f2.biome_id = b.biome_id) AS f2_avg
+FROM biomes b)
+SELECT * FROM biome_summary
+ORDER BY biome_id;
+
 
 --Question 8
 INSERT INTO fortress1 (mob_name, biome_id, spawns, last_seen)
